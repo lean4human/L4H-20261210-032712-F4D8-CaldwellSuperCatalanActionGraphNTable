@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032712-F4D8-CaldwellSuperCatalanActionGraphNTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G_n$ be the graph of Definition 5.2. Let $K_{\\ell,v,n}$ count all directed paths in $G_n$ of length $\\ell$ whose initial vertex has label $v$ and whose final vertex has label $n$. Let $S$ be the super Catalan numbers of Definition 5.1.\n\nProve that for every integer $n\\ge 0$,\n\n$$\nS(0,n+1)=\\sum_{\\ell=0}^{n}\\frac{2}{2^\\ell}\\sum_{v=0}^{n}K_{\\ell,v,n}.\n$$",
+          "title": "Caldwell et al.’s Conjecture 5.6 on super Catalan action graph n-tables",
+          "value": "The weighted path table gives the next super Catalan number and counts the new vertices in the graph growth step."
+        },
+        "zh": {
+          "statement": "设 $G_n$ 为定义 5.2 构造的图。令 $K_{\\ell,v,n}$ 为 $G_n$ 中所有起点标签为 $v$、终点标签为 $n$、长度为 $\\ell$ 的有向路径数。设 $S$ 为定义 5.1 中的超卡特兰数。\n\n证明对每个非负整数 $n$，均有\n\n$$\nS(0,n+1)=\\sum_{\\ell=0}^{n}\\frac{2}{2^\\ell}\\sum_{v=0}^{n}K_{\\ell,v,n}.\n$$",
+          "title": "Caldwell 等人的超卡特兰数作用图 n 表猜想 5.6",
+          "value": "路径计数表的加权和给出下一个超卡特兰数，也给出图在该步增长时新增的顶点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Drew Caldwell",
+          "Ali Cochran",
+          "Nathan Glisson",
+          "Bryce Jennings",
+          "Katy McDicken",
+          "Luke Proctor",
+          "Sarah Klanderman",
+          "Amelia Tebbe"
+        ],
+        "locator": "arXiv:2507.22719v1, §5, Conjecture 5.6, printed and PDF p. 17.",
+        "path": "README.md",
+        "prior_credit": "Caldwell, Cochran, Glisson, Jennings, McDicken, Proctor, Klanderman and Tebbe posed the weighted identity and evaluated the case n = 3. TrureTuring proves the identity for every natural n as D5.S3.Combinatorics.Graph.SuperCatalanActionGraphRecurrence.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
+        "sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87"
+      },
+      "state": "preparing",
+      "target_digest": "994d23bcf700ca382844820a25f16f1093567e8a2f1a9a721349dbb719127b07"
+    }
+  }
 }
