@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The single vertex provides one length-zero path to label zero and no positive-length paths.",
+      "clause": "initial",
+      "conclusion": "The equation for G at zero gives exactly the single vertex required by the manuscript.",
+      "definitions": "The constructor has label zero and an empty list of children, giving one isolated vertex.",
+      "dependencies": "The inductive tree constructor and the natural-number recursion for G provide the base case.",
+      "hypotheses": "Definition 5.2 on page 15 fixes this base graph directly and requires no independent action graph axiom.",
+      "nonvacuity": "The explicit constructor inhabits the tree type and defines the initial graph concretely.",
+      "quantifiers": "The natural-number stage sequence begins at zero, so the base graph is specified for precisely index zero.",
+      "scope_and_credit": "The initial graph is the first step of the construction of Caldwell and coauthors in Definition 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero counts exactly the starting vertex when its label is n. A leaf contributes zero for positive lengths.",
+      "clause": "path_counts",
+      "conclusion": "Summation over each child-list position counts all directed paths with the specified last label and edge length.",
+      "definitions": "The recursion counts one trivial path when the root has the final label. A positive-length path first takes one outgoing child edge and then follows a shorter path.",
+      "dependencies": "The structural recursion decreases r and sums over a finite list of children. Definition 5.2 supplies the old terminal label.",
+      "hypotheses": "All edges in the construction point to fresh child vertices, so a path starting at a vertex stays within its descendant subtree.",
+      "nonvacuity": "The base graph has a trivial path and the growth recursion gives genuine old-stage path counts for every natural length.",
+      "quantifiers": "For every old vertex and each natural length up to and including n, the argument r records the length and k is set to n in growth.",
+      "scope_and_credit": "This is the path count p(v,ℓ) in Definition 5.2, p. 15, with x used for an individual vertex instead of the table label v.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stage zero the old root has one length-zero path, which yields two new child occurrences. Terms beyond length n are excluded.",
+      "clause": "growth",
+      "conclusion": "Appending to each old node creates exactly the specified distinct outgoing edges from that node and retains the old edges by recursive growth.",
+      "definitions": "The old node label a remains and gs is the list of recursively grown old children. List.replicate appends fresh leaves with label n+1, with multiplicity summed over lengths.",
+      "dependencies": "Definition 5.2 fixes the weight and range. Exactness of the natural-number quotient on generated trees is supported by upstream Good and good_G at lines 128–141 and 259–262.",
+      "hypotheses": "The path counts use the original children cs, fixing every contribution before any new leaf at this stage is used.",
+      "nonvacuity": "The initial and successor equations for G construct a graph at each natural stage, with the successor operation defined on an actual old tree.",
+      "quantifiers": "The recursive growth visits every old vertex and the finite sum includes exactly the lengths 0 through n.",
+      "scope_and_credit": "The growth rule belongs to Definition 5.2, p. 15, by the eight paper authors. Its literal old-tree implementation is also the fixed TrureTuring definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty child list is a leaf and a repeated subtree in any child list gives its full repeated contribution.",
+      "clause": "multiplicity",
+      "conclusion": "The representation preserves the multiplicity of original vertices, edges and directed paths, as required by the uncondensed graphs.",
+      "definitions": "Repeated equal terms in a list represent separate positions and are counted separately by map, sum and replicate.",
+      "dependencies": "Notation 1.6 on page 3 describes condensed multiplicities. The finite ordered list is the uncondensed occurrence encoding used by the path recursions.",
+      "hypotheses": "The original construction starts at one vertex and each newly created vertex has exactly its creating old vertex as parent.",
+      "nonvacuity": "Even the first growth already uses two equal singleton subtrees, so repeated entries are meaningful.",
+      "quantifiers": "Each tree node contains a finite list with one occurrence for every child vertex, at each depth and every stage.",
+      "scope_and_credit": "The graph multiplicities are those of the paper, including its examples in Figures 6–8. The choice of a list representation is formalization work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r=0 the denominator is one. A zero path count produces zero new vertices. The powers of two are always positive.",
+      "clause": "exact_growth_division",
+      "conclusion": "That invariant ensures the natural quotient agrees with the rational weight times the path count, as stated in the upstream additions_cast theorem.",
+      "definitions": "The numerator is twice the natural path count and the denominator is the positive natural power 2^r.",
+      "dependencies": "The candidate definition and upstream grow have identical count expressions. The fixed private good_integral, good_G and additions_cast give the exactness evidence.",
+      "hypotheses": "The fixed upstream Good predicate at lines 128–133 requires divisibility by 2^r at every subtree and good_G proves it for every generated graph.",
+      "nonvacuity": "The divisibility property is established for the actual recursively generated graphs in the fixed upstream file and is consistent with the explicit one-vertex base.",
+      "quantifiers": "Exact division applies at each old vertex and every permitted natural length in each stage of G.",
+      "scope_and_credit": "The arithmetic convention formalizes the literal fractional weight of Definition 5.2. The exactness evidence is credited to the fixed TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length zero each label-n vertex contributes one precisely when v=n. For other starting labels the zero-length entry vanishes.",
+      "clause": "table_entry",
+      "conclusion": "Every initial vertex bearing label v is counted exactly once as a starting occurrence, and the required last label is n.",
+      "definitions": "The pathsFrom recursion contributes the local root path count precisely when its label equals v, then adds counts over all descendant child positions.",
+      "dependencies": "The clause uses G, pathsFrom and paths, with Definition 5.4 on page 16 specifying which arguments to pass. Table 4 verifies the label convention.",
+      "hypotheses": "The tree is the particular G n of Definition 5.2. The path function for each root is the already specified directed count.",
+      "nonvacuity": "G 0 has a root with label zero, making K(0,0,0) equal to one and giving a concrete table entry.",
+      "quantifiers": "The table takes length r, starting label v and stage n as natural numbers, with the final label fixed to n.",
+      "scope_and_credit": "Definition 5.4 and Table 4 give the authors’ n-table path counts. The subsequent recurrence in Conjecture 5.5 is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero factorial equals one, so S(0,0)=1 and the initial terms include S(0,1)=2.",
+      "clause": "super_catalan",
+      "conclusion": "The function is exactly the factorial quotient from Definition 5.1, evaluated in the rationals.",
+      "definitions": "The numerator multiplies factorials at 2m and 2n and the denominator multiplies m!, n! and (m+n)!, using rational division.",
+      "dependencies": "Mathlib provides natural factorials, natural casts and rational multiplication and division.",
+      "hypotheses": "Every factorial of a natural number is positive and hence the denominator is nonzero.",
+      "nonvacuity": "All argument pairs are available as naturals, including the pair used for the first asserted identity.",
+      "quantifiers": "Both arguments m and n range over the nonnegative integers, as required for the factorials.",
+      "scope_and_credit": "This is Definition 5.1 on page 15, attributed there to Stanley [1], A17. The target specializes its first argument to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 each range contains just zero, K(0,0,0)=1 and S(0,1)=2. The paper also calculates n=3 on pages 17–18.",
+      "clause": "identity",
+      "conclusion": "The proposition asks for equality in the displayed direction and the candidate solution proves this full equality, with rational weights 2 divided by 2^r.",
+      "definitions": "The left side is S at first argument zero and second argument n+1. The right side is the length-weighted sum of all starting labels, using K r v n.",
+      "dependencies": "Definitions 5.1, 5.2 and 5.4 supply the mathematical objects. The fixed upstream claim at lines 88–90 has precisely the same expression under the tree correspondence.",
+      "hypotheses": "Conjecture 5.6 itself states the identity directly for the graphs and tables defined earlier. The preceding conditional discussion concerns using Conjecture 5.5 to compute the table.",
+      "nonvacuity": "The explicit graph recursion, path table and factorial function give meaningful values for every natural n, with no conditional assumptions.",
+      "quantifiers": "The target universally quantifies all natural n, including zero. Both sum ranges contain the integers from zero through n inclusively.",
+      "scope_and_credit": "Caldwell and coauthors pose Conjecture 5.6 on page 17. TrureTuring result at lines 463–478 proves the all-n identity and the adapter translates it to the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c63be4ed4b0925e06c988ee385eb2f4b7124e608af0937d4bb97b193a323a3d0",
+  "repository": "lean4human/L4H-20261210-032712-F4D8-CaldwellSuperCatalanActionGraphNTable",
+  "reviewer_operation": "site-review-21SSaP9D45QgWoV5rciN31QqinsHJAo3pQWu1WIKWaQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture on p. 17 is the weighted equality itself. Definitions 5.1, 5.2 and 5.4 on pp. 15–16 supply S, the entire fixed graph construction and all directed path counts. The anchored clauses cover the base, trivial paths and positive lengths, old-stage growth with multiplicities and exact quotients, initial and final labels, the factorial formula, both inclusive ranges, the weight and the universal equality. The paper’s conditional discussion of Conjecture 5.5 concerns computing the already-defined entries. Definition 5.4 and Table 4 fix the index ordering despite the transposed zero-length notation in the explanatory bullet on p. 16. The original statement requires no assumptions of either graph axiom. Its n=3 computation confirms the intended normalization. This covers the complete Conjecture 5.6 while preserving its original attribution and its separate later all-n solution.",
+  "source_digest": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87",
+  "target_id": "proposition"
+}

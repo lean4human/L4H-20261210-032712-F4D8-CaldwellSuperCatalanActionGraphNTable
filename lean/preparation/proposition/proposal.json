@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with $G_0$ consisting of one vertex labelled $0$.",
+      "id": "initial",
+      "lean_fragment": "| 0 => .node 0 []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $x$ of $G_n$ and each $0\\le\\ell\\le n$, let $p_n(x,\\ell)$ count the directed paths of length $\\ell$ from $x$ to vertices labelled $n$ in $G_n$. The length-zero path at $x$ is counted when its label is $n$.",
+      "id": "path_counts",
+      "lean_fragment": "| .node a _, 0, k => if a = k then 1 else 0\n  | .node _ cs, r + 1, k => (cs.map (fun c => CaldwellNTable.paths c r k)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To obtain $G_{n+1}$, retain the old vertices and edges. For each pair $(x,\\ell)$, attach $(2/2^\\ell)p_n(x,\\ell)$ distinct new vertices labelled $n+1$ to $x$ by outgoing edges. All path counts used in this step are taken in $G_n$.",
+      "id": "growth",
+      "lean_fragment": "fun a cs gs => .node a (gs ++\n      List.replicate (∑ r ∈ Finset.range (n + 1), CaldwellNTable.paths (.node a cs) r n * 2 / 2 ^ r)\n        (.node (n + 1) []))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean tree stores distinct children as separate list entries, including those whose subtrees are equal.",
+      "id": "multiplicity",
+      "lean_fragment": "| node (label : ℕ) (children : List CaldwellSuperCatalanTree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The growth counts use exact natural-number division on the trees in the sequence. The identity uses rational arithmetic.",
+      "id": "exact_growth_division",
+      "lean_fragment": "CaldwellNTable.paths (.node a cs) r n * 2 / 2 ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K_{\\ell,v,n}$ count all directed paths in $G_n$ of length $\\ell$ whose initial vertex has label $v$ and whose final vertex has label $n$.",
+      "id": "table_entry",
+      "lean_fragment": "noncomputable def CaldwellNTable.K (r v n : ℕ) :=\n  CaldwellNTable.pathsFrom (CaldwellNTable.G n) r v n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(m,n)=\\frac{(2m)!(2n)!}{m!\\,n!\\,(m+n)!}.",
+      "id": "super_catalan",
+      "lean_fragment": "noncomputable def CaldwellNTable.S (m n : ℕ) : ℚ := ((2 * m).factorial * (2 * n).factorial : ℚ) /\n  (m.factorial * n.factorial * (m + n).factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(0,n+1)=\\sum_{\\ell=0}^{n}\\frac{2}{2^\\ell}\\sum_{v=0}^{n}K_{\\ell,v,n}.",
+      "id": "identity",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, CaldwellNTable.S 0 (n + 1) =\n  ∑ r ∈ Finset.range (n + 1), (2 / 2 ^ r : ℚ) *\n    ∑ v ∈ Finset.range (n + 1), (CaldwellNTable.K r v n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the literal graph growth rule and the directed paths with their individual vertex multiplicities, specifies exact growth division and rational arithmetic, and states the weighted equality for every natural index. The submission will use the fixed upstream result with an explicit correspondence of tree types.",
+      "credit": "Drew Caldwell, Ali Cochran, Nathan Glisson, Bryce Jennings, Katy McDicken, Luke Proctor, Sarah Klanderman and Amelia Tebbe pose Conjecture 5.6 in arXiv:2507.22719v1, p. 17, and check n=3 on pp. 17–18. The fixed archive identifies the 2024 journal version as Conjecture 5. TrureTuring proves the universal identity at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The weighted path counts in the authors’ proposed super Catalan graph construction give the number of vertices added in the next stage. The identity would establish Axiom 1 for that construction together with the initial count.",
+      "statement": "Let $G_n$ be the graph of Definition 5.2. Let $K_{\\ell,v,n}$ count all directed paths in $G_n$ of length $\\ell$ whose initial vertex has label $v$ and whose final vertex has label $n$. Let $S$ be the super Catalan numbers of Definition 5.1.\n\nProve that for every integer $n\\ge 0$,\n\n$$\nS(0,n+1)=\\sum_{\\ell=0}^{n}\\frac{2}{2^\\ell}\\sum_{v=0}^{n}K_{\\ell,v,n}.\n$$",
+      "title": "Caldwell et al.’s Conjecture 5.6 on super Catalan action graph n-tables"
+    },
+    "zh": {
+      "contribution": "形式化固定原文的增长规则、有向路径及相异顶点的重数，采用精确的自然数增长除法和有理数恒等式，覆盖所有自然数编号。解答通过保持树构造的对应关系引用固定的上游证明。",
+      "credit": "Drew Caldwell、Ali Cochran、Nathan Glisson、Bryce Jennings、Katy McDicken、Luke Proctor、Sarah Klanderman 和 Amelia Tebbe 在 arXiv:2507.22719v1 第 17 页提出猜想 5.6，并在第 17–18 页验算 n=3。固定题源档案记载 2024 年期刊版为猜想 5。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中证明全称恒等式。",
+      "motivation": "作者提出的超卡特兰数作用图增长规则中，路径计数的加权和给出下一阶段新增的顶点数。结合初始图的顶点数，该恒等式可确立此构造满足公理 1。",
+      "statement": "设 $G_n$ 为定义 5.2 构造的图。令 $K_{\\ell,v,n}$ 为 $G_n$ 中所有起点标签为 $v$、终点标签为 $n$、长度为 $\\ell$ 的有向路径数。设 $S$ 为定义 5.1 中的超卡特兰数。\n\n证明对每个非负整数 $n$，均有\n\n$$\nS(0,n+1)=\\sum_{\\ell=0}^{n}\\frac{2}{2^\\ell}\\sum_{v=0}^{n}K_{\\ell,v,n}.\n$$",
+      "title": "Caldwell 等人的超卡特兰数作用图 n 表猜想 5.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-032712-F4D8-CaldwellSuperCatalanActionGraphNTable",
+  "review_scope": {
+    "boundary_cases": "The stage-zero graph has one trivial path to its own label and no positive-length paths. The sums include the index zero and both upper endpoints. The rational denominators are positive, and the upstream Good invariant verifies exact division in the generated trees.",
+    "correspondence": {
+      "conclusion": "S(0,n+1) equals the rational weighted sum over all lengths from zero through n and initial labels from zero through n, with table terminal label n.",
+      "correspondence": "Each source definition has a direct corresponding Lean function, and the proposition uses universal quantification and both inclusive Finset ranges. The fixed upstream Good invariant confirms growth quotient exactness. The candidate and frozen target have identical bytes.",
+      "definitions": "The graph begins with a single label-zero vertex. At each old vertex add distinct new leaves using old directed path counts weighted by 2/2^length. Each list position encodes a separate vertex. The table counts paths from all vertices with the prescribed initial label, and S is the factorial quotient.",
+      "hypotheses": "The graphs are fixed by Definition 5.2 and the table by Definition 5.4. The parameter n is any nonnegative integer. The preceding mention of Conjecture 5.5 describes a method to compute table entries. No recurrence hypothesis is required by the displayed identity.",
+      "reviewer": "site-review-21SSaP9D45QgWoV5rciN31QqinsHJAo3pQWu1WIKWaQ",
+      "scope": "Only the weighted n-table identity of Conjecture 5.6 (equivalent to the Axiom 1 counting question for these graphs, with S(0,0)=1) is asserted. Axiom 2 of Conjecture 5.3 and the positive-length recurrence of Conjecture 5.5 have distinct source coordinates.",
+      "source_statement": "arXiv:2507.22719v1, §5, Conjecture 5.6 on p. 17, with Definitions 5.1 and 5.2 on p. 15 and Definition 5.4 on p. 16. The weighted identity is for every natural stage n."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its own tree, path count, growth, graph, table and super Catalan function. Fixed upstream definitions at lines 60–90 and Good invariant at lines 128–141 and 259–262 support exact correspondence, and result at lines 463–478 proves the same all-n equality.",
+    "domains": "The vertex labels, stage, path length and table initial label are naturals. The rooted directed tree uses finite child lists. Path counts and growth multiplicities are natural numbers, while the super Catalan factorial quotient and weighted equality are rational.",
+    "nonvacuity": "The explicit base and recursive successor define G for all natural indices. Each stage has concrete finite trees and path counts. The base identity is 2=2 and the original paper checks the n=3 calculation giving 70.",
+    "preparer": "site-publication-ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
+    "reviewer": "site-review-21SSaP9D45QgWoV5rciN31QqinsHJAo3pQWu1WIKWaQ",
+    "source_sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87",
+    "target_digest": "994d23bcf700ca382844820a25f16f1093567e8a2f1a9a721349dbb719127b07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Drew Caldwell",
+      "Ali Cochran",
+      "Nathan Glisson",
+      "Bryce Jennings",
+      "Katy McDicken",
+      "Luke Proctor",
+      "Sarah Klanderman",
+      "Amelia Tebbe"
+    ],
+    "locator": "arXiv:2507.22719v1, §5, Conjecture 5.6, printed and PDF p. 17.",
+    "path": "README.md",
+    "prior_credit": "Caldwell, Cochran, Glisson, Jennings, McDicken, Proctor, Klanderman and Tebbe posed the weighted identity and evaluated the case n = 3. TrureTuring proves the identity for every natural n as D5.S3.Combinatorics.Graph.SuperCatalanActionGraphRecurrence.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
+    "sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87"
+  },
+  "source_digest": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87",
+  "sources": {
+    "README.md": {
+      "sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Each child list position gives a distinct vertex below its parent. -/\ninductive CaldwellSuperCatalanTree where\n  | node (label : ℕ) (children : List CaldwellSuperCatalanTree)\n\n/-- Count paths from the root with the specified length and final label. -/\nnoncomputable def CaldwellNTable.paths : CaldwellSuperCatalanTree → ℕ → ℕ → ℕ\n  | .node a _, 0, k => if a = k then 1 else 0\n  | .node _ cs, r + 1, k => (cs.map (fun c => CaldwellNTable.paths c r k)).sum\ntermination_by structural _ r _ => r\n\n/-- Use path counts in the old tree for every new child. -/\nnoncomputable def CaldwellNTable.grow (n : ℕ) (t : CaldwellSuperCatalanTree) :\n    CaldwellSuperCatalanTree :=\n  CaldwellSuperCatalanTree.rec\n    (motive_1 := fun _ => CaldwellSuperCatalanTree)\n    (motive_2 := fun _ => List CaldwellSuperCatalanTree)\n    (fun a cs gs => .node a (gs ++\n      List.replicate (∑ r ∈ Finset.range (n + 1), CaldwellNTable.paths (.node a cs) r n * 2 / 2 ^ r)\n        (.node (n + 1) []))) [] (fun _ _ g gs => g :: gs) t\n\n/-- The graph at stage n of Definition 5.2. -/\nnoncomputable def CaldwellNTable.G : ℕ → CaldwellSuperCatalanTree\n  | 0 => .node 0 []\n  | n + 1 => CaldwellNTable.grow n (CaldwellNTable.G n)\n\n/-- Sum the path count over vertices with the specified initial label. -/\nnoncomputable def CaldwellNTable.pathsFrom (t : CaldwellSuperCatalanTree) (r v k : ℕ) : ℕ :=\n  CaldwellSuperCatalanTree.rec (motive_1 := fun _ => ℕ) (motive_2 := fun _ => List ℕ)\n    (fun a cs ps => (if a = v then CaldwellNTable.paths (.node a cs) r k else 0) + ps.sum)\n    [] (fun _ _ p ps => p :: ps) t\n\n/-- The n-table entry from Definition 5.4. -/\nnoncomputable def CaldwellNTable.K (r v n : ℕ) :=\n  CaldwellNTable.pathsFrom (CaldwellNTable.G n) r v n\n\n/-- The factorial expression from Definition 5.1. -/\nnoncomputable def CaldwellNTable.S (m n : ℕ) : ℚ := ((2 * m).factorial * (2 * n).factorial : ℚ) /\n  (m.factorial * n.factorial * (m + n).factorial)\n\n/-- Caldwell and coauthors, arXiv:2507.22719v1, Conjecture 5.6, p. 17. -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, CaldwellNTable.S 0 (n + 1) =\n  ∑ r ∈ Finset.range (n + 1), (2 / 2 ^ r : ℚ) *\n    ∑ v ∈ Finset.range (n + 1), (CaldwellNTable.K r v n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "994d23bcf700ca382844820a25f16f1093567e8a2f1a9a721349dbb719127b07"
+  },
+  "target_id": "proposition"
+}
