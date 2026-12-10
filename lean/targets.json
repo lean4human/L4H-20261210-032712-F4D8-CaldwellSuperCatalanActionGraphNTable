@@ -24,6 +24,30 @@
           "value": "路径计数表的加权和给出下一个超卡特兰数，也给出图在该步增长时新增的顶点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The stage-zero graph has one trivial path to its own label and no positive-length paths. The sums include the index zero and both upper endpoints. The rational denominators are positive, and the upstream Good invariant verifies exact division in the generated trees.",
+        "correspondence": {
+          "conclusion": "S(0,n+1) equals the rational weighted sum over all lengths from zero through n and initial labels from zero through n, with table terminal label n.",
+          "correspondence": "Each source definition has a direct corresponding Lean function, and the proposition uses universal quantification and both inclusive Finset ranges. The fixed upstream Good invariant confirms growth quotient exactness. The candidate and frozen target have identical bytes.",
+          "definitions": "The graph begins with a single label-zero vertex. At each old vertex add distinct new leaves using old directed path counts weighted by 2/2^length. Each list position encodes a separate vertex. The table counts paths from all vertices with the prescribed initial label, and S is the factorial quotient.",
+          "hypotheses": "The graphs are fixed by Definition 5.2 and the table by Definition 5.4. The parameter n is any nonnegative integer. The preceding mention of Conjecture 5.5 describes a method to compute table entries. No recurrence hypothesis is required by the displayed identity.",
+          "reviewer": "site-review-21SSaP9D45QgWoV5rciN31QqinsHJAo3pQWu1WIKWaQ",
+          "scope": "Only the weighted n-table identity of Conjecture 5.6 (equivalent to the Axiom 1 counting question for these graphs, with S(0,0)=1) is asserted. Axiom 2 of Conjecture 5.3 and the positive-length recurrence of Conjecture 5.5 have distinct source coordinates.",
+          "source_statement": "arXiv:2507.22719v1, §5, Conjecture 5.6 on p. 17, with Definitions 5.1 and 5.2 on p. 15 and Definition 5.4 on p. 16. The weighted identity is for every natural stage n."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its own tree, path count, growth, graph, table and super Catalan function. Fixed upstream definitions at lines 60–90 and Good invariant at lines 128–141 and 259–262 support exact correspondence, and result at lines 463–478 proves the same all-n equality.",
+        "domains": "The vertex labels, stage, path length and table initial label are naturals. The rooted directed tree uses finite child lists. Path counts and growth multiplicities are natural numbers, while the super Catalan factorial quotient and weighted equality are rational.",
+        "evidence": {
+          "audit_sha256": "6b0d1c4cd456c3970175098f5edf90e29c04220ad50e2d28c32ba7fb319a8b72",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c63be4ed4b0925e06c988ee385eb2f4b7124e608af0937d4bb97b193a323a3d0"
+        },
+        "nonvacuity": "The explicit base and recursive successor define G for all natural indices. Each stage has concrete finite trees and path counts. The base identity is 2=2 and the original paper checks the n=3 calculation giving 70.",
+        "preparer": "site-publication-ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
+        "reviewer": "site-review-21SSaP9D45QgWoV5rciN31QqinsHJAo3pQWu1WIKWaQ",
+        "source_sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87",
+        "target_digest": "994d23bcf700ca382844820a25f16f1093567e8a2f1a9a721349dbb719127b07"
+      },
       "source": {
         "authors": [
           "Drew Caldwell",
@@ -41,7 +65,7 @@
         "revision": "ff2af862d4f4f9a739ba6a356ade6e7e71bf12d8",
         "sha256": "55f9e119dec61e700aae784c8a2da91d0dfceac54f6d0dc9c221218fa85ffb87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "994d23bcf700ca382844820a25f16f1093567e8a2f1a9a721349dbb719127b07"
     }
   }
